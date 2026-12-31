@@ -94,10 +94,14 @@ dependencies {0
     implementation "maven.modrinth:industrial-foregoing:1.21-3.6.40"
     implementation "maven.modrinth:titanium:1.21-4.0.58"
 
-    runtimeOnly "curse.maven:jei-238222:9882346"
-    runtimeOnly "curse.maven:mezzconfig-1689768:10459378"
-    runtimeOnly "curse.maven:mezzconfiggui-1700987:9701162"
+//    runtimeOnly "curse.maven:jei-238222:9882346"
+//    runtimeOnly "curse.maven:mezzconfig-1689768:10459378"
+//    runtimeOnly "curse.maven:mezzconfiggui-1700987:9701162"
+    runtimeOnly "maven.modrinth:fRiHVvU7:5sIPA1To" // https://modrinth.com/mod/emi/versions
 
+    runtimeOnly "maven.modrinth:XxWD5pD3:7Ac6mXbf" // https://modrinth.com/mod/ae2/versions
+    runtimeOnly "maven.modrinth:Ck4E7v7R:QeYKsstN" // https://modrinth.com/mod/guideme/versions
+    runtimeOnly "maven.modrinth:nvQzSEkH:eYz2YBGT" //https://modrinth.com/mod/jade/versions
     runtimeOnly "maven.modrinth:tags-viewer:fWGdV2ND" // https://modrinth.com/mod/tags-viewer/versions
 }
 
