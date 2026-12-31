@@ -1,36 +1,177 @@
+import net.darkhax.curseforgegradle.TaskPublishCurseForge
+
 plugins {
-    // Required for NeoGradle
-    id "org.jetbrains.gradle.plugin.idea-ext" version "1.1.7"
-    id 'net.neoforged.moddev' version '2.0.78' apply false
+    id 'idea'
+    id 'net.neoforged.moddev' version '2.0.152'
+    id 'net.darkhax.curseforgegradle' version '1.1.28'
+    id 'com.modrinth.minotaur' version '2.+'
 }
 
-subprojects {
+version = mod_version
+group = mod_group_id
 
-    repositories {
-        maven {
-            name = "Jared's maven"
-            url = "https://maven.blamejared.com/"
-        }
-        maven {
-            url "https://www.cursemaven.com"
-            content {
-                includeGroup "curse.maven"
-            }
-        }
-        maven {
-            name = "Modrinth"
-            url = "https://api.modrinth.com/maven"
-            content {
-                includeGroup "maven.modrinth"
+base {
+    archivesName = "${mod_id}-neoforge-${neoforge_supported_versions}"
+}
 
-            }
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    version = project.neo_version
+
+    parchment {
+        mappingsVersion = project.parchment_mappings_version
+        minecraftVersion = project.parchment_minecraft_version
+    }
+
+    runs {
+        client {
+            client()
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
-        maven { url "https://maven.shedaniel.me" }
-        maven { url "https://maven.architectury.dev/" }
-        maven {
-            name = "TerraformersMC" //EMI
-            url = "https://maven.terraformersmc.com/"
+
+        server {
+            server()
+            programArgument '--nogui'
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+
+        gameTestServer {
+            type = "gameTestServer"
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+
+        data {
+            data()
+            programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
+        }
+
+        configureEach {
+            systemProperty 'forge.logging.markers', 'REGISTRIES'
+
+            logLevel = org.slf4j.event.Level.DEBUG
         }
     }
 
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+configurations {
+    runtimeClasspath.extendsFrom localRuntime
+}
+
+sourceSets.main.resources {
+    srcDirs = ['src/main/resources', 'src/generated/resources']
+    exclude '**/.cache/**'
+}
+
+repositories {
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = "Modrinth"
+                url = "https://api.modrinth.com/maven"
+            }
+        }
+        // forRepositories(fg.repository) // Uncomment when using ForgeGradle
+        filter {
+            includeGroup "maven.modrinth"
+        }
+    }
+    maven {
+        url "https://cursemaven.com"
+        content {
+            includeGroup "curse.maven"
+        }
+    }
+}
+
+dependencies {0
+    implementation "maven.modrinth:industrial-foregoing:1.21-3.6.40"
+    implementation "maven.modrinth:titanium:1.21-4.0.58"
+
+    runtimeOnly "curse.maven:jei-238222:9882346"
+    runtimeOnly "curse.maven:mezzconfig-1689768:10459378"
+    runtimeOnly "curse.maven:mezzconfiggui-1700987:9701162"
+
+    runtimeOnly "maven.modrinth:tags-viewer:fWGdV2ND" // https://modrinth.com/mod/tags-viewer/versions
+}
+
+var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
+    var replaceProperties = [
+            minecraft_version      : minecraft_version,
+            minecraft_version_range: minecraft_version_range,
+            neo_version            : neo_version,
+            loader_version_range   : loader_version_range,
+            neoforge_version_range : neoforge_version_range,
+            mod_id                 : mod_id,
+            mod_name               : mod_name,
+            mod_license            : mod_license,
+            mod_version            : mod_version,
+            mod_description        : mod_description,
+            catalogueItemIcon      : catalogueItemIcon
+    ]
+    inputs.properties replaceProperties
+    expand replaceProperties
+    from "src/main/templates"
+    into "build/generated/sources/modMetadata"
+    exclude '.cache'
+}
+sourceSets.main.resources.srcDir generateModMetadata
+neoForge.ideSyncTask generateModMetadata
+
+// Keep original resource files; skip generated duplicates
+tasks.named('processResources', ProcessResources).configure {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+idea {
+    module {
+        downloadSources = true
+        downloadJavadoc = true
+    }
+}
+
+tasks.register('publishCurseForge', TaskPublishCurseForge) {
+    apiToken = file('../../API Tokens/mifa.md')
+    def projectId = "${cf_id}".toString()
+    def mainFile = upload(projectId, layout.buildDirectory.file("libs/${base.archivesName.get()}-${version}.jar").get().asFile) as Object
+    mainFile.changelogType = 'markdown'
+    mainFile.changelog = file('changelog.md')
+    mainFile.addGameVersion('Client', 'Server')
+    mainFile.releaseType = "${release_type}"
+    mainFile.addModLoader("neoforge")
+    "${neoforge_release_versions}".split(',').each {
+        mainFile.addGameVersion("${it}")
+    }
+    mainFile.addModLoader('NeoForge')
+    mainFile.addRequirement("industrial-foregoing")
+}
+
+modrinth {
+    def tokenText = file('../API Tokens/modrinth.md')
+    if (tokenText.exists()) {
+        token = tokenText.text
+    } else {
+        token = ""
+    }
+    projectId = "${modrinth_id}"
+    versionName = "${mod_id}-neoforge-${neoforge_supported_versions}" + "-" + getVersion()
+    versionType = "${release_type}"
+    changelog = file('changelog.md').text
+    uploadFile = layout.buildDirectory.file("libs/${base.archivesName.get()}-${version}.jar").get().asFile
+    gameVersions = "${neoforge_release_versions}".split(",") as List<String>
+    loaders = ["neoforge"]
+    environment = "client_and_server"
+    dependencies {
+        required.version "aKL8me1V" //1.21-3.6.24
+    }
 }
