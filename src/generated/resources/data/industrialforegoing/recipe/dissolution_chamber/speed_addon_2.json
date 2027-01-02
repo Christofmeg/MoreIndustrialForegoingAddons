@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:registered",
+      "value": "industrialforegoing:speed_addon_tier_2"
+    }
+  ],
+  "type": "industrialforegoing:dissolution_chamber",
+  "input": [
+    "#c:dusts/redstone",
+    "#c:dusts/redstone",
+    "#c:glass_panes/colorless",
+    "#c:glass_panes/colorless",
+    "#c:gears/diamond",
+    "#c:addons/speed/1",
+    "minecraft:sugar",
+    "minecraft:sugar"
+  ],
+  "inputFluid": {
+    "amount": 1000,
+    "ingredient": "#c:latex"
+  },
+  "output": {
+    "id": "industrialforegoing:speed_addon_tier_2"
+  },
+  "processingTime": 200
+}

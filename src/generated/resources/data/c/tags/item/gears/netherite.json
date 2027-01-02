@@ -1,5 +1,9 @@
 {
   "values": [
-    "mifa:netherite_gear"
+    "mifa:netherite_gear",
+    {
+      "id": "industrialforegoingextra:netherite_gear",
+      "required": false
+    }
   ]
 }

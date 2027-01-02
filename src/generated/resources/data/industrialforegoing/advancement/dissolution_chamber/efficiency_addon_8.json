@@ -1,8 +1,8 @@
 {
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "mifa:efficiency_addon_8"
+      "type": "neoforge:registered",
+      "value": "mifa:efficiency_addon_8"
     }
   ],
   "parent": "minecraft:recipes/root",

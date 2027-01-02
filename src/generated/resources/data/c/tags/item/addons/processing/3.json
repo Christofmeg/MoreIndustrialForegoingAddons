@@ -1,0 +1,9 @@
+{
+  "values": [
+    "mifa:processing_addon_3",
+    {
+      "id": "industrialforegoingextra:processing_addon_3",
+      "required": false
+    }
+  ]
+}

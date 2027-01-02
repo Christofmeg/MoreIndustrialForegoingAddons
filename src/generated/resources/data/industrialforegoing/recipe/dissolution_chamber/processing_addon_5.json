@@ -1,48 +1,26 @@
 {
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "mifa:processing_addon_5"
+      "type": "neoforge:registered",
+      "value": "mifa:processing_addon_5"
     }
   ],
   "type": "industrialforegoing:dissolution_chamber",
   "input": [
-    {
-      "tag": "c:obsidians/crying"
-    },
-    {
-      "item": "minecraft:totem_of_undying"
-    },
-    {
-      "tag": "c:glass_panes/colorless"
-    },
-    {
-      "tag": "c:glass_panes/colorless"
-    },
-    {
-      "tag": "c:gears/netherite"
-    },
-    {
-      "item": "mifa:processing_addon_4"
-    },
-    {
-      "tag": "c:player_workstations/furnaces"
-    },
-    {
-      "tag": "c:player_workstations/crafting_tables"
-    }
+    "#c:obsidians/crying",
+    "minecraft:totem_of_undying",
+    "#c:glass_panes/colorless",
+    "#c:glass_panes/colorless",
+    "#c:gears/netherite",
+    "#c:addons/processing/4",
+    "#c:player_workstations/furnaces",
+    "#c:player_workstations/crafting_tables"
   ],
   "inputFluid": {
     "amount": 5000,
-    "fluid": "industrialforegoing:sludge"
+    "ingredient": "#c:sludge"
   },
   "output": {
-    "components": {
-      "titanium:augments": {
-        "Processing": 6.0
-      }
-    },
-    "count": 1,
     "id": "mifa:processing_addon_5"
   },
   "processingTime": 1000

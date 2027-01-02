@@ -1,48 +1,26 @@
 {
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "mifa:processing_addon_3"
+      "type": "neoforge:registered",
+      "value": "mifa:processing_addon_3"
     }
   ],
   "type": "industrialforegoing:dissolution_chamber",
   "input": [
-    {
-      "tag": "c:ores/netherite_scrap"
-    },
-    {
-      "item": "minecraft:netherite_scrap"
-    },
-    {
-      "tag": "c:glass_panes/colorless"
-    },
-    {
-      "tag": "c:glass_panes/colorless"
-    },
-    {
-      "tag": "c:gears/netherite"
-    },
-    {
-      "item": "industrialforegoing:processing_addon_tier_2"
-    },
-    {
-      "tag": "c:player_workstations/furnaces"
-    },
-    {
-      "tag": "c:player_workstations/crafting_tables"
-    }
+    "#c:ores/netherite_scrap",
+    "minecraft:netherite_scrap",
+    "#c:glass_panes/colorless",
+    "#c:glass_panes/colorless",
+    "#c:gears/netherite",
+    "#c:addons/processing/2",
+    "#c:player_workstations/furnaces",
+    "#c:player_workstations/crafting_tables"
   ],
   "inputFluid": {
     "amount": 3000,
-    "fluid": "industrialforegoing:pink_slime"
+    "ingredient": "#c:pink_slime"
   },
   "output": {
-    "components": {
-      "titanium:augments": {
-        "Processing": 4.0
-      }
-    },
-    "count": 1,
     "id": "mifa:processing_addon_3"
   },
   "processingTime": 600

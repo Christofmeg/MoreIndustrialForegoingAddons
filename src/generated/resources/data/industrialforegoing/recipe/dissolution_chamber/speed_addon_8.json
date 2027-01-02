@@ -1,48 +1,26 @@
 {
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "mifa:speed_addon_8"
+      "type": "neoforge:registered",
+      "value": "mifa:speed_addon_8"
     }
   ],
   "type": "industrialforegoing:dissolution_chamber",
   "input": [
-    {
-      "item": "minecraft:dragon_head"
-    },
-    {
-      "item": "minecraft:dragon_breath"
-    },
-    {
-      "tag": "c:glass_panes/colorless"
-    },
-    {
-      "tag": "c:glass_panes/colorless"
-    },
-    {
-      "tag": "c:gears/netherite"
-    },
-    {
-      "item": "mifa:speed_addon_7"
-    },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "item": "minecraft:sugar"
-    }
+    "minecraft:dragon_head",
+    "minecraft:dragon_breath",
+    "#c:glass_panes/colorless",
+    "#c:glass_panes/colorless",
+    "#c:gears/netherite",
+    "#c:addons/speed/7",
+    "minecraft:sugar",
+    "minecraft:sugar"
   ],
   "inputFluid": {
     "amount": 8000,
-    "fluid": "industrialforegoing:ether_gas"
+    "ingredient": "#c:ether"
   },
   "output": {
-    "components": {
-      "titanium:augments": {
-        "Speed": 9.0
-      }
-    },
-    "count": 1,
     "id": "mifa:speed_addon_8"
   },
   "processingTime": 1600

@@ -1,16 +1,9 @@
 {
   "type": "minecraft:smithing_transform",
-  "addition": {
-    "tag": "c:ingots/netherite"
-  },
-  "base": {
-    "tag": "c:gears/diamond"
-  },
+  "addition": "#c:ingots/netherite",
+  "base": "#c:gears/diamond",
   "result": {
-    "count": 1,
     "id": "mifa:netherite_gear"
   },
-  "template": {
-    "item": "minecraft:netherite_upgrade_smithing_template"
-  }
+  "template": "minecraft:netherite_upgrade_smithing_template"
 }

@@ -1,0 +1,9 @@
+{
+  "values": [
+    "mifa:efficiency_addon_3",
+    {
+      "id": "industrialforegoingextra:efficiency_addon_3",
+      "required": false
+    }
+  ]
+}

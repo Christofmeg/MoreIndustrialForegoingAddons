@@ -1,48 +1,26 @@
 {
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "mifa:efficiency_addon_7"
+      "type": "neoforge:registered",
+      "value": "mifa:efficiency_addon_7"
     }
   ],
   "type": "industrialforegoing:dissolution_chamber",
   "input": [
-    {
-      "item": "minecraft:beacon"
-    },
-    {
-      "tag": "c:nether_stars"
-    },
-    {
-      "tag": "c:glass_panes/colorless"
-    },
-    {
-      "tag": "c:glass_panes/colorless"
-    },
-    {
-      "tag": "c:gears/netherite"
-    },
-    {
-      "item": "mifa:efficiency_addon_6"
-    },
-    {
-      "tag": "c:rods/blaze"
-    },
-    {
-      "tag": "c:rods/blaze"
-    }
+    "minecraft:beacon",
+    "#c:nether_stars",
+    "#c:glass_panes/colorless",
+    "#c:glass_panes/colorless",
+    "#c:gears/netherite",
+    "#c:addons/efficiency/6",
+    "#c:rods/blaze",
+    "#c:rods/blaze"
   ],
   "inputFluid": {
     "amount": 7000,
-    "fluid": "industrialforegoing:ether_gas"
+    "ingredient": "#c:ether"
   },
   "output": {
-    "components": {
-      "titanium:augments": {
-        "Efficiency": 0.3
-      }
-    },
-    "count": 1,
     "id": "mifa:efficiency_addon_7"
   },
   "processingTime": 1400

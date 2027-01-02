@@ -1,48 +1,26 @@
 {
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "mifa:processing_addon_4"
+      "type": "neoforge:registered",
+      "value": "mifa:processing_addon_4"
     }
   ],
   "type": "industrialforegoing:dissolution_chamber",
   "input": [
-    {
-      "item": "minecraft:sculk"
-    },
-    {
-      "item": "minecraft:echo_shard"
-    },
-    {
-      "tag": "c:glass_panes/colorless"
-    },
-    {
-      "tag": "c:glass_panes/colorless"
-    },
-    {
-      "tag": "c:gears/netherite"
-    },
-    {
-      "item": "mifa:processing_addon_3"
-    },
-    {
-      "tag": "c:player_workstations/furnaces"
-    },
-    {
-      "tag": "c:player_workstations/crafting_tables"
-    }
+    "minecraft:sculk",
+    "minecraft:echo_shard",
+    "#c:glass_panes/colorless",
+    "#c:glass_panes/colorless",
+    "#c:gears/netherite",
+    "#c:addons/processing/3",
+    "#c:player_workstations/furnaces",
+    "#c:player_workstations/crafting_tables"
   ],
   "inputFluid": {
     "amount": 4000,
-    "tag": "c:experience"
+    "ingredient": "#c:experience"
   },
   "output": {
-    "components": {
-      "titanium:augments": {
-        "Processing": 5.0
-      }
-    },
-    "count": 1,
     "id": "mifa:processing_addon_4"
   },
   "processingTime": 800

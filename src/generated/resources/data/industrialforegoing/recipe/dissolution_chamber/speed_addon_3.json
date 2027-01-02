@@ -1,48 +1,26 @@
 {
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "mifa:speed_addon_3"
+      "type": "neoforge:registered",
+      "value": "mifa:speed_addon_3"
     }
   ],
   "type": "industrialforegoing:dissolution_chamber",
   "input": [
-    {
-      "tag": "c:ores/netherite_scrap"
-    },
-    {
-      "item": "minecraft:netherite_scrap"
-    },
-    {
-      "tag": "c:glass_panes/colorless"
-    },
-    {
-      "tag": "c:glass_panes/colorless"
-    },
-    {
-      "tag": "c:gears/netherite"
-    },
-    {
-      "item": "industrialforegoing:speed_addon_tier_2"
-    },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "item": "minecraft:sugar"
-    }
+    "#c:ores/netherite_scrap",
+    "minecraft:netherite_scrap",
+    "#c:glass_panes/colorless",
+    "#c:glass_panes/colorless",
+    "#c:gears/netherite",
+    "#c:addons/speed/2",
+    "minecraft:sugar",
+    "minecraft:sugar"
   ],
   "inputFluid": {
     "amount": 3000,
-    "fluid": "industrialforegoing:pink_slime"
+    "ingredient": "#c:pink_slime"
   },
   "output": {
-    "components": {
-      "titanium:augments": {
-        "Speed": 4.0
-      }
-    },
-    "count": 1,
     "id": "mifa:speed_addon_3"
   },
   "processingTime": 600

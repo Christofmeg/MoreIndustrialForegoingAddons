@@ -1,0 +1,9 @@
+{
+  "values": [
+    "mifa:speed_addon_4",
+    {
+      "id": "industrialforegoingextra:speed_addon_4",
+      "required": false
+    }
+  ]
+}

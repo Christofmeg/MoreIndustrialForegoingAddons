@@ -1,5 +1,3 @@
-modLoader="javafml"
-loaderVersion="${loader_version_range}"
 issueTrackerURL="https://github.com/Christofmeg/MoreIndustrialForegoingAddons/issues"
 license="${mod_license}"
 [[mods]]
@@ -13,7 +11,7 @@ displayName="${mod_name}"
 [[dependencies.${mod_id}]]
     modId="neoforge"
     type="required"
-    versionRange="${neoforge_version_range}"
+    versionRange="[${neo_version},)"
     ordering="NONE"
     side="BOTH"
 [[dependencies.${mod_id}]]
@@ -25,7 +23,7 @@ displayName="${mod_name}"
 [[dependencies.${mod_id}]]
     modId="industrialforegoing"
     type="required"
-    versionRange="[1.21-3.6.24,)"
+    versionRange="[26.1.2-3.7.0,)"
     ordering="NONE"
     side="BOTH"
 [modproperties.${mod_id}]

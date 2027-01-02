@@ -1,48 +1,26 @@
 {
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "mifa:processing_addon_7"
+      "type": "neoforge:registered",
+      "value": "mifa:processing_addon_7"
     }
   ],
   "type": "industrialforegoing:dissolution_chamber",
   "input": [
-    {
-      "item": "minecraft:beacon"
-    },
-    {
-      "tag": "c:nether_stars"
-    },
-    {
-      "tag": "c:glass_panes/colorless"
-    },
-    {
-      "tag": "c:glass_panes/colorless"
-    },
-    {
-      "tag": "c:gears/netherite"
-    },
-    {
-      "item": "mifa:processing_addon_6"
-    },
-    {
-      "tag": "c:player_workstations/furnaces"
-    },
-    {
-      "tag": "c:player_workstations/crafting_tables"
-    }
+    "minecraft:beacon",
+    "#c:nether_stars",
+    "#c:glass_panes/colorless",
+    "#c:glass_panes/colorless",
+    "#c:gears/netherite",
+    "#c:addons/processing/6",
+    "#c:player_workstations/furnaces",
+    "#c:player_workstations/crafting_tables"
   ],
   "inputFluid": {
     "amount": 7000,
-    "fluid": "industrialforegoing:ether_gas"
+    "ingredient": "#c:ether"
   },
   "output": {
-    "components": {
-      "titanium:augments": {
-        "Processing": 8.0
-      }
-    },
-    "count": 1,
     "id": "mifa:processing_addon_7"
   },
   "processingTime": 1400

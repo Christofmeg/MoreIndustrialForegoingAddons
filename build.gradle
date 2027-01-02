@@ -3,7 +3,7 @@ import net.darkhax.curseforgegradle.TaskPublishCurseForge
 plugins {
     id 'idea'
     id 'net.neoforged.moddev' version '2.0.152'
-    id 'net.darkhax.curseforgegradle' version '1.1.28'
+    id 'net.darkhax.curseforgegradle' version '1.+'
     id 'com.modrinth.minotaur' version '2.+'
 }
 
@@ -14,35 +14,27 @@ base {
     archivesName = "${mod_id}-neoforge-${neoforge_supported_versions}"
 }
 
-java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
 neoForge {
     version = project.neo_version
 
-    parchment {
-        mappingsVersion = project.parchment_mappings_version
-        minecraftVersion = project.parchment_minecraft_version
-    }
-
     runs {
         client {
             client()
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
 
         server {
             server()
             programArgument '--nogui'
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
 
         gameTestServer {
             type = "gameTestServer"
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
 
         data {
-            data()
+            clientData()
             programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
         }
 
@@ -91,18 +83,23 @@ repositories {
 }
 
 dependencies {0
-    implementation "maven.modrinth:industrial-foregoing:1.21-3.6.40"
-    implementation "maven.modrinth:titanium:1.21-4.0.58"
+    implementation "maven.modrinth:industrial-foregoing:26.1.2-3.7.5" // https://modrinth.com/mod/industrial-foregoing/versions
+    implementation "maven.modrinth:titanium:26.1.2-4.0.21" // https://modrinth.com/mod/titanium/versions
 
-//    runtimeOnly "curse.maven:jei-238222:9882346"
-//    runtimeOnly "curse.maven:mezzconfig-1689768:10459378"
-//    runtimeOnly "curse.maven:mezzconfiggui-1700987:9701162"
-    runtimeOnly "maven.modrinth:fRiHVvU7:5sIPA1To" // https://modrinth.com/mod/emi/versions
+    runtimeOnly "maven.modrinth:u6dRKJwZ:dptdI3yM" // https://modrinth.com/mod/jei/versions
+    runtimeOnly "maven.modrinth:BOHUKqOz:xQGlHvQm" // https://modrinth.com/mod/mezzconfiggui/versions
+    runtimeOnly "maven.modrinth:7tEfOcA7:lAPeodig" // https://modrinth.com/mod/mezzconfig/versions
 
-    runtimeOnly "maven.modrinth:XxWD5pD3:7Ac6mXbf" // https://modrinth.com/mod/ae2/versions
-    runtimeOnly "maven.modrinth:Ck4E7v7R:QeYKsstN" // https://modrinth.com/mod/guideme/versions
-    runtimeOnly "maven.modrinth:nvQzSEkH:eYz2YBGT" //https://modrinth.com/mod/jade/versions
-    runtimeOnly "maven.modrinth:tags-viewer:fWGdV2ND" // https://modrinth.com/mod/tags-viewer/versions
+//    runtimeOnly "maven.modrinth:nfn13YXA:isd1MxO2" // https://modrinth.com/mod/rei/versions
+//    runtimeOnly "maven.modrinth:9s6osm5g:EacS3VTc" // https://modrinth.com/mod/cloth-config/versions
+//    runtimeOnly "maven.modrinth:lhGA9TYQ:x44X7Ymh" // https://modrinth.com/mod/architectury-api/versions
+
+    runtimeOnly "maven.modrinth:XxWD5pD3:7Si4j5q4" // https://modrinth.com/mod/ae2/versions
+    runtimeOnly "maven.modrinth:Ck4E7v7R:OTeLaTlN" // https://modrinth.com/mod/guideme/versions
+    runtimeOnly "maven.modrinth:nvQzSEkH:Pr1h4azo" //https://modrinth.com/mod/jade/versions
+//    runtimeOnly "maven.modrinth:tags-viewer:fWGdV2ND" // https://modrinth.com/mod/tags-viewer/versions
+
+    implementation "curse.maven:industrial-foregoing-extra-1702552:10465257" // https://www.curseforge.com/minecraft/mc-mods/industrial-foregoing-extra/files
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
@@ -110,8 +107,6 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
             minecraft_version      : minecraft_version,
             minecraft_version_range: minecraft_version_range,
             neo_version            : neo_version,
-            loader_version_range   : loader_version_range,
-            neoforge_version_range : neoforge_version_range,
             mod_id                 : mod_id,
             mod_name               : mod_name,
             mod_license            : mod_license,

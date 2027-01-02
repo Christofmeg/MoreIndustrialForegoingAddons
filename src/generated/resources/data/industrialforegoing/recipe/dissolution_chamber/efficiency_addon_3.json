@@ -1,48 +1,26 @@
 {
   "neoforge:conditions": [
     {
-      "type": "neoforge:item_exists",
-      "item": "mifa:efficiency_addon_3"
+      "type": "neoforge:registered",
+      "value": "mifa:efficiency_addon_3"
     }
   ],
   "type": "industrialforegoing:dissolution_chamber",
   "input": [
-    {
-      "tag": "c:ores/netherite_scrap"
-    },
-    {
-      "item": "minecraft:netherite_scrap"
-    },
-    {
-      "tag": "c:glass_panes/colorless"
-    },
-    {
-      "tag": "c:glass_panes/colorless"
-    },
-    {
-      "tag": "c:gears/netherite"
-    },
-    {
-      "item": "industrialforegoing:efficiency_addon_tier_2"
-    },
-    {
-      "tag": "c:rods/blaze"
-    },
-    {
-      "tag": "c:rods/blaze"
-    }
+    "#c:ores/netherite_scrap",
+    "minecraft:netherite_scrap",
+    "#c:glass_panes/colorless",
+    "#c:glass_panes/colorless",
+    "#c:gears/netherite",
+    "#c:addons/efficiency/2",
+    "#c:rods/blaze",
+    "#c:rods/blaze"
   ],
   "inputFluid": {
     "amount": 3000,
-    "fluid": "industrialforegoing:pink_slime"
+    "ingredient": "#c:pink_slime"
   },
   "output": {
-    "components": {
-      "titanium:augments": {
-        "Efficiency": 0.7
-      }
-    },
-    "count": 1,
     "id": "mifa:efficiency_addon_3"
   },
   "processingTime": 600
