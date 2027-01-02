@@ -140,7 +140,7 @@ idea {
 }
 
 tasks.register('publishCurseForge', TaskPublishCurseForge) {
-    apiToken = file('../../API Tokens/mifa.md')
+    apiToken = file('../API Tokens/mifa.md')
     def projectId = "${cf_id}".toString()
     def mainFile = upload(projectId, layout.buildDirectory.file("libs/${base.archivesName.get()}-${version}.jar").get().asFile) as Object
     mainFile.changelogType = 'markdown'
